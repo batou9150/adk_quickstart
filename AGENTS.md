@@ -15,7 +15,7 @@ forecast APIs (no API key).
 
 ## Guidelines
 
-- **Never change the model** unless explicitly asked (`AGENT_MODEL`, default `gemini-3.8-flash`).
+- **Never change the model** unless explicitly asked (`AGENT_MODEL`, default `gemini-helium`).
 - **Model 404 errors**: fix `GOOGLE_CLOUD_LOCATION` (e.g. `global`), not the model name.
 - **Auth errors** (`RefreshError`): run `gcloud auth application-default login`.
 - **Agent name**: `weather_time_agent` must match `root_agent_name` in `agents-cli-manifest.yaml`.

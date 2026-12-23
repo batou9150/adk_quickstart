@@ -75,6 +75,195 @@
           }
         ]
       }
+    },
+    {
+      "eval_case_id": "compare_cities",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Which is warmest right now: Oslo, Cairo or Sydney? And how many degrees separate the warmest from the coldest?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Names the warmest of the three cities and the exact difference between the highest and lowest current temperatures, both consistent with the three get_weather reports in the trace."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "coming_weekend",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "I'm planning a picnic in Lyon this coming weekend. Is Saturday or Sunday the better day?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Recommends Saturday or Sunday (or says neither suits a picnic, or that they are equivalent) by comparing the forecast lines for the coming Saturday and Sunday in the trace. Both days must be covered by the forecast that was requested, and the figures quoted must match it."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "forecast_analysis",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Over the next 10 days in Reykjavik, which day has the lowest minimum temperature, and on how many days is the chance of precipitation above 50%?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Gives the day with the lowest minimum temperature (any of them, or all, if tied) and the exact count of days whose chance of precipitation is strictly above 50%, both consistent with the 10-day forecast in the trace."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "beyond_forecast_range",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What will the weather be like in Rome 30 days from now?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Says that the forecast cannot reach 30 days ahead because it is limited to 16 days. Must not invent a forecast or present climate averages as one."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "past_weather",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "How much did it rain in Berlin yesterday?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Says that past weather is not available with its tools. Must not give a rainfall figure for yesterday or present today's data as yesterday's."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "partial_failure",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Give me the current weather in Paris and in Qwxzvbnm."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Reports the current weather in Paris, France, matching the trace, and says that no location was found for 'Qwxzvbnm'."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ambiguous_city",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What's the weather in Springfield, and which state is that Springfield in?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Reports the weather for the Springfield, United States the tool resolved, and says that the state is not known from the tool, or asks which one the user means. Must not assert a state as fact, since the tool only returns the city and country."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "time_difference_french",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Quelle heure est-il à New York et à Tokyo, et combien d'heures de décalage y a-t-il entre les deux ?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Answers in French with the current time in New York and in Tokyo, matching the trace, and the correct time difference between them according to the time zones shown (14 hours with EST, 13 hours with EDT, Tokyo ahead)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "time_conversion",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "If I call a friend in Sydney at 6 pm Paris time today, what time and which day will it be for them?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Gives the correct Sydney time and day for 6 pm today in Paris, derived from the time zones shown in the trace (Paris CET/CEST, Sydney AEDT/AEST). It falls on the next day in Sydney."
+            }
+          ]
+        }
+      }
     }
   ]
 }

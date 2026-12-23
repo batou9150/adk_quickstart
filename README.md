@@ -8,7 +8,7 @@ any city, running on Gemini.
 
 ```mermaid
 flowchart LR
-    user([User]) <--> agent["<b>weather_time_agent</b><br/>LlmAgent · gemini-3.8-flash"]
+    user([User]) <--> agent["<b>weather_time_agent</b><br/>LlmAgent · gemini-helium"]
 
     agent --> get_weather["get_weather(city)"]
     agent --> get_forecast["get_forecast(city, days)"]
@@ -70,7 +70,7 @@ API key and is free for non-commercial use (up to 10,000 calls a day).
 | `GOOGLE_CLOUD_PROJECT` | — | GCP project for Vertex AI |
 | `GOOGLE_CLOUD_LOCATION` | `global` | Vertex AI location |
 | `GEMINI_API_KEY` | — | AI Studio key, instead of the three above |
-| `AGENT_MODEL` | `gemini-3.8-flash` | Model used by the agent |
+| `AGENT_MODEL` | `gemini-helium` | Model used by the agent |
 
 ## Commands
 

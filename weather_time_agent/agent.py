@@ -15,7 +15,7 @@ from google.adk.apps import App
 from google.adk.models import Gemini
 from google.genai import types
 
-MODEL = os.environ.get("AGENT_MODEL", "gemini-3.8-flash")
+MODEL = os.environ.get("AGENT_MODEL", "gemini-helium")
 
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
